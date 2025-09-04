@@ -8,6 +8,13 @@
       "when": 1756791204958,
       "tag": "0000_odd_chimera",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1756970292253,
+      "tag": "0001_ordinary_misty_knight",
+      "breakpoints": true
     }
   ]
 }
