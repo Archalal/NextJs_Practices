@@ -14,12 +14,15 @@ export async function POST(request:NextRequest){
             return NextResponse.json({message:"user dont found please register"},{status:404})
         }
         const user=existingUser[0]
-        console.log("hsjahjdhjksahd",user)
-        if(!user.passwordHash){
+       
+        if(!password){
             return NextResponse.json({message:"password where not given"},{status:400})
         }
+        
+        
+        
         const passwordIsValid=await bcrypt.compare(password,user.passwordHash)
-         console.log("hi",passwordIsValid)
+        
         if(!passwordIsValid){
             return NextResponse.json({message:"password is incorrect"},{status:401})
         }

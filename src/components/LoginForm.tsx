@@ -23,10 +23,16 @@ export default function Auth() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (isLogin) {
-      await login(formData.email, formData.password);
-    } else {
-      await register(formData.name, formData.email, formData.password);
+    try {
+      if (isLogin) {
+        await login(formData.email, formData.password);
+        alert('Login successful!');
+      } else {
+        await register(formData.name, formData.email, formData.password);
+        alert('Account created successfully!');
+      }
+    } catch (error) {
+      // Error is already handled by the auth hook
     }
   };
 

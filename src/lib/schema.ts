@@ -8,7 +8,7 @@ export const users=pgTable("users",{
     id:uuid("id").primaryKey().defaultRandom(),
     name:varchar('name',{length:255}).notNull(),
     email:varchar("email",{length:255}).unique(),
-    passwordHash:text('password_hash'),
+    passwordHash:text('password_hash').notNull(),
     createdAt: timestamp('created_at').defaultNow(),
 })
 

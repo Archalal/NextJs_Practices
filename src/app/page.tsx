@@ -1,7 +1,7 @@
 "use client";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import Projects from "@/components/Projects";

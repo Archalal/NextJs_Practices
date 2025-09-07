@@ -30,7 +30,7 @@ export async function GET(){
     try{
         const fetchProject=await db.select().from(projects)
         console.log("fetch",fetchProject)
-        return NextResponse.json({message:fetchProject},{status:200})
+        return NextResponse.json({projects:fetchProject},{status:200})
 
     }catch(error){
         return NextResponse.json({

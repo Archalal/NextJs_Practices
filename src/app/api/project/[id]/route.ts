@@ -34,3 +34,20 @@ export async function PUT(
     return NextResponse.json({ message: "Failed to edit project", error }, { status: 500 });
   }
 }
+
+export async function GET(request:NextRequest,
+  {params}:{params:{id:string}}
+
+ 
+){
+  try{
+     const{id}=params;
+   const singleProject=await db.select().from(projects).where(eq(projects.id,id))
+   const project=singleProject[0]
+   return NextResponse.json({project},{status:200})
+  
+  }
+  catch(error){
+    return NextResponse.json({message:"failed to fetch",error},{status:500})
+  }
+}
